@@ -27,6 +27,11 @@ set(py_command
   UnorderedMap6
   UnorderedMap7
   UnorderedMap8
+  UnorderedMap9
+  UnorderedMap10
+  UnorderedMap11
+  UnorderedMap12
+  UnorderedMap13
   -d
   ${bit_arg}
   --unordered-maps

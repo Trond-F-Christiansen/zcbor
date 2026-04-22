@@ -82,3 +82,33 @@ UnorderedMap8 = {
 	union2: (4 => int // 5 => int // 6 => int),
 	?union3: (7 => 42 // 8 => int // 9 => int) .default (7 => 42)
 }
+
+UnorderedMap9 = {
+	"map1": uint,
+	"map2": uint
+}
+
+UnorderedMap10 = {
+	? "map1": uint,
+	? "map2": uint
+}
+
+UnorderedMap11 = {
+	? "map1": {
+		? "map2": uint
+	}
+}
+
+UnorderedMap12 = {
+	"map1": {
+		1: uint,
+		2: uint
+	}
+}
+
+UnorderedMap13 = {
+	"map1": {
+		"map2": uint,
+		"map3": uint
+	}
+}

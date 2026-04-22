@@ -526,4 +526,134 @@ ZTEST(cbor_decode_testA, test_unordered_map8)
 }
 
 
+ZTEST(cbor_decode_testA, test_unordered_map9)
+{
+	const uint8_t payload_unordered_map9_val[] = {
+		MAP(2),
+		0x64, 'm', 'a', 'p', '1',
+		0x18, 0x2A,
+		0x64, 'm', 'a', 'p', '2',
+		0x18, 0x18,
+		END
+	};
+
+	const uint8_t payload_unordered_map9_inv[] = {
+		MAP(1),
+		0x64, 'm', 'a', 'p', '1',
+		0x61, 0x2A,
+		END
+	};
+
+	struct UnorderedMap9 unordered_map9;
+
+	int err = cbor_decode_UnorderedMap9(payload_unordered_map9_val,
+			sizeof(payload_unordered_map9_val), &unordered_map9, NULL);
+	zassert_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+
+	err = cbor_decode_UnorderedMap9(payload_unordered_map9_inv,
+			sizeof(payload_unordered_map9_inv), &unordered_map9, NULL);
+	zassert_not_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+}
+
+ZTEST(cbor_decode_testA, test_unordered_map10)
+{
+	const uint8_t payload_unordered_map10_val_1[] = {
+		MAP(2),
+		0x64, 'm', 'a', 'p', '1',
+		0x18, 0x2A,
+		0x64, 'm', 'a', 'p', '2',
+		0x18, 0x18,
+		END
+	};
+
+	const uint8_t payload_unordered_map10_val_2[] = {
+		MAP(1),
+		0x64, 'm', 'a', 'p', '1',
+		0x61, 0x2A,
+		END
+	};
+
+	const uint8_t payload_unordered_map10_val_3[] = {
+		MAP(2),
+		0x64, 'm', 'a', 'p', '2',
+		0x18, 0x18,
+		0x64, 'm', 'a', 'p', '1',
+		0x18, 0x2A,
+		END
+	};
+
+	struct UnorderedMap10 unordered_map10;
+
+	int err = cbor_decode_UnorderedMap10(payload_unordered_map10_val_1,
+			sizeof(payload_unordered_map10_val_1), &unordered_map10, NULL);
+	zassert_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+
+	err = cbor_decode_UnorderedMap10(payload_unordered_map10_val_2,
+			sizeof(payload_unordered_map10_val_2), &unordered_map10, NULL);
+	zassert_not_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+
+	err = cbor_decode_UnorderedMap10(payload_unordered_map10_val_3,
+			sizeof(payload_unordered_map10_val_3), &unordered_map10, NULL);
+	zassert_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+}
+
+ZTEST(cbor_decode_testA, test_unordered_map11)
+{
+	const uint8_t payload_unordered_map11_val[] = {
+		MAP(1),
+		0x64, 'm', 'a', 'p', '1',
+			MAP(1),
+			0x64, 'm', 'a', 'p', '2',
+			0x18, 0x2A,
+			END
+		END
+	};
+
+	struct UnorderedMap11 unordered_map11;
+
+	int err = cbor_decode_UnorderedMap11(payload_unordered_map11_val,
+			sizeof(payload_unordered_map11_val), &unordered_map11, NULL);
+	zassert_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+}
+
+ZTEST(cbor_decode_testA, test_unordered_map12)
+{
+	const uint8_t payload_unordered_map12_val[] = {
+		MAP(1),
+		0x64, 'm', 'a', 'p', '1',
+			MAP(2),
+			0x01, 0x18, 0x2A,
+			0x02, 0x18, 0x18,
+			END
+		END
+	};
+
+	struct UnorderedMap12 unordered_map12;
+
+	int err = cbor_decode_UnorderedMap12(payload_unordered_map12_val,
+			sizeof(payload_unordered_map12_val), &unordered_map12, NULL);
+	zassert_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+}
+
+ZTEST(cbor_decode_testA, test_unordered_map13)
+{
+	const uint8_t payload_unordered_map13_val[] = {
+		MAP(1),
+		0x64, 'm', 'a', 'p', '1',
+			MAP(2),
+			0x64, 'm', 'a', 'p', '2',
+			0x18, 0x2A,
+			0x64, 'm', 'a', 'p', '3',
+			0x18, 0x18,
+			END
+		END
+	};
+
+	struct UnorderedMap13 unordered_map13;
+
+	int err = cbor_decode_UnorderedMap13(payload_unordered_map13_val,
+			sizeof(payload_unordered_map13_val), &unordered_map13, NULL);
+	zassert_equal(ZCBOR_SUCCESS, err, "%s %d\n", zcbor_error_str(err), err);
+}
+
 ZTEST_SUITE(cbor_decode_testA, NULL, NULL, NULL, NULL, NULL);
