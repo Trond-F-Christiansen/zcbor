@@ -109,6 +109,7 @@ ValueRange = [
 	less1000: int .lt 1000,
 	greatereqmin10: int .ge -10,
 	lesseq1: uint .le 1,
+	range1to1: uint .ge 1 .le 1,
 	equal42: uint .eq 42,
 	equalstrworld: tstr .eq "world",
 	equalpi: float .size 8 .eq ((( 3.14 ))),

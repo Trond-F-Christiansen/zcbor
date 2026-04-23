@@ -1109,10 +1109,11 @@ ZTEST(cbor_decode_test5, test_range)
 
 ZTEST(cbor_decode_test5, test_value_range)
 {
-	const uint8_t payload_value_range1[] = {LIST(8),
+	const uint8_t payload_value_range1[] = {LIST(9),
 		11,
 		0x19, 0x03, 0xe7, // 999
 		0x29, // -10
+		1,
 		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
@@ -1121,11 +1122,12 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range2[] = {LIST(C),
+	const uint8_t payload_value_range2[] = {LIST(D),
 		0x18, 100, // 100
 		0x39, 0x03, 0xe8, // -1001
 		0x18, 100, // 100
 		0,
+		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
 		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
@@ -1137,11 +1139,12 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range3_inv[] = {LIST(8),
+	const uint8_t payload_value_range3_inv[] = {LIST(9),
 		10,
 		0x19, 0x03, 0xe7, // 999
 		0x29, // -10
 		1,
+		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
 		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
@@ -1149,22 +1152,11 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range4_inv[] = {LIST(8),
+	const uint8_t payload_value_range4_inv[] = {LIST(9),
 		11,
 		0x19, 0x03, 0xe8, // 1000
 		0x29, // -10
 		1,
-		0x18, 42, // 42
-		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
-		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
-		0xF5,
-		END
-	};
-
-	const uint8_t payload_value_range5_inv[] = {LIST(8),
-		11,
-		0x19, 0x03, 0xe7, // 999
-		0x2a, // -11
 		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
@@ -1173,11 +1165,12 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range6_inv[] = {LIST(8),
+	const uint8_t payload_value_range5_inv[] = {LIST(9),
 		11,
 		0x19, 0x03, 0xe7, // 999
-		0x29, // -10
-		2,
+		0x2a, // -11
+		1,
+		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
 		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
@@ -1185,10 +1178,24 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range7_inv[] = {LIST(8),
+	const uint8_t payload_value_range6_inv[] = {LIST(9),
 		11,
 		0x19, 0x03, 0xe7, // 999
 		0x29, // -10
+		2,
+		1,
+		0x18, 42, // 42
+		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
+		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
+		0xF5,
+		END
+	};
+
+	const uint8_t payload_value_range7_inv[] = {LIST(9),
+		11,
+		0x19, 0x03, 0xe7, // 999
+		0x29, // -10
+		1,
 		1,
 		0x18, 43, // 42
 		0x65, 'w', 'o', 'r', 'l', 'e', // "worle"
@@ -1197,10 +1204,11 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range8_inv[] = {LIST(8),
+	const uint8_t payload_value_range8_inv[] = {LIST(9),
 		11,
 		0x19, 0x03, 0xe7, // 999
 		0x29, // -10
+		1,
 		1,
 		0x18, 42, // 42
 		0x66, 'w', 'o', 'r', 'l', 'd', 'd', // "worldd"
@@ -1209,10 +1217,11 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range9_inv[] = {LIST(8),
+	const uint8_t payload_value_range9_inv[] = {LIST(9),
 		11,
 		0x19, 0x03, 0xe7, // 999
 		0x29, // -10
+		1,
 		1,
 		0x18, 42, // 42
 		0x64, 'w', 'o', 'r', 'l', // "worl"
@@ -1221,22 +1230,11 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range10_inv[] = {LIST(8),
+	const uint8_t payload_value_range10_inv[] = {LIST(9),
 		11,
 		0x39, 0x03, 0xe6, // -999
 		0x39, // -10
 		1,
-		0x18, 42, // 42
-		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
-		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
-		0xF5,
-		END
-	};
-
-	const uint8_t payload_value_range11_inv[] = {LIST(8),
-		11,
-		0x1a, 0x10, 0x00, 0x00, 0x00, // 0x10000000
-		0x39, 0x03, 0xe8, // -1001
 		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
@@ -1245,11 +1243,25 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
-	const uint8_t payload_value_range12_inv[] = {LIST(C),
+	const uint8_t payload_value_range11_inv[] = {LIST(9),
+		11,
+		0x1a, 0x10, 0x00, 0x00, 0x00, // 0x10000000
+		0x39, 0x03, 0xe8, // -1001
+		1,
+		1,
+		0x18, 42, // 42
+		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
+		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
+		0xF5,
+		END
+	};
+
+	const uint8_t payload_value_range12_inv[] = {LIST(D),
 		0x18, 100, // 100
 		0x39, 0x03, 0xe8, // -1001
 		0x18, 100, // 100
 		0,
+		1,
 		0x18, 42, // 42
 		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
 		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
@@ -1261,11 +1273,25 @@ ZTEST(cbor_decode_test5, test_value_range)
 		END
 	};
 
+	const uint8_t payload_value_range13_inv[] = {LIST(9),
+		11,
+		0x19, 0x03, 0xe7, // 999
+		0x29, // -10
+		1,
+		0,
+		0x18, 42, // 42
+		0x65, 'w', 'o', 'r', 'l', 'd', // "world"
+		0xFB, 0x40, 0x09, 0x1e, 0xb8, 0x51, 0xeb, 0x85, 0x1f, // 3.14
+		0xF5,
+		END
+	};
+
 	struct ValueRange exp_output_value_range1 = {
 		.greater10 = 11,
 		.less1000 = 999,
 		.greatereqmin10 = -10,
 		.lesseq1 = 1,
+		.range1to1 = 1,
 		.default3 = 3,
 		.defaulthello = {
 			.value = "hello",
@@ -1279,6 +1305,7 @@ ZTEST(cbor_decode_test5, test_value_range)
 		.less1000 = -1001,
 		.greatereqmin10 = 100,
 		.lesseq1 = 0,
+		.range1to1 = 1,
 		.default3 = 4,
 		.defaulthello = {
 			.value = "hi",
@@ -1302,6 +1329,8 @@ ZTEST(cbor_decode_test5, test_value_range)
 			output.greatereqmin10, NULL);
 	zassert_equal(exp_output_value_range1.lesseq1,
 			output.lesseq1, NULL);
+	zassert_equal(exp_output_value_range1.range1to1,
+			output.range1to1, NULL);
 	zassert_equal(exp_output_value_range1.default3,
 			output.default3, NULL);
 	zassert_equal(exp_output_value_range1.defaulthello.len,
@@ -1325,6 +1354,8 @@ ZTEST(cbor_decode_test5, test_value_range)
 			output.greatereqmin10, NULL);
 	zassert_equal(exp_output_value_range2.lesseq1,
 			output.lesseq1, NULL);
+	zassert_equal(exp_output_value_range2.range1to1,
+			output.range1to1, NULL);
 	zassert_equal(exp_output_value_range2.default3,
 			output.default3, NULL);
 	zassert_equal(exp_output_value_range2.defaulthello.len,
@@ -1354,6 +1385,8 @@ ZTEST(cbor_decode_test5, test_value_range)
 				sizeof(payload_value_range10_inv), &output, &out_len), NULL);
 	zassert_equal(ZCBOR_ERR_WRONG_RANGE, cbor_decode_ValueRange(payload_value_range11_inv,
 				sizeof(payload_value_range11_inv), &output, &out_len), NULL);
+	zassert_equal(ZCBOR_ERR_WRONG_RANGE, cbor_decode_ValueRange(payload_value_range13_inv,
+				sizeof(payload_value_range13_inv), &output, &out_len), NULL);
 	// HIGH_ELEM_COUNT because the entry is optional, so decoding continues to the end of the list.
 	ret = cbor_decode_ValueRange(payload_value_range12_inv,
 				sizeof(payload_value_range12_inv), &output, &out_len);
